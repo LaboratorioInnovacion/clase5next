@@ -1,0 +1,273 @@
+@baseUrl = http://localhost:3000
+
+### ===========================================
+### 👥 USERS ENDPOINTS
+### ===========================================
+
+### ✅ GET - Obtener todos los usuarios
+GET {{baseUrl}}/api/users
+Content-Type: application/json
+
+###
+
+### ✅ POST - Crear un nuevo usuario
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "nombre": "Juan Pérez",
+  "email": "juan.perez@example.com"
+}
+
+###
+
+### ✅ POST - Crear otro usuario de ejemplo
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "nombre": "María García",
+  "email": "maria.garcia@example.com"
+}
+
+###
+
+### ✅ GET - Obtener usuario por ID
+GET {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+###
+
+### ✅ GET - Obtener usuario por email
+GET {{baseUrl}}/api/users/email/juan.perez@example.com
+Content-Type: application/json
+
+###
+
+### ✅ DELETE - Eliminar usuario por ID
+DELETE {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+### ✅ PUT - Actualizar usuario por ID
+PUT  {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "id": 10,
+  "email": "juan.perez@example.com"
+}
+
+### ===========================================
+### 📝 POSTS ENDPOINTS
+### ===========================================
+
+### ✅ GET - Obtener todos los posts
+GET {{baseUrl}}/api/posts
+Content-Type: application/json
+
+###
+
+### ✅ POST - Crear un nuevo post
+POST {{baseUrl}}/api/posts
+Content-Type: application/json
+
+{
+  "title": "Mi primer post"
+}
+
+###
+
+### ✅ POST - Crear otro post de ejemplo
+POST {{baseUrl}}/api/posts
+Content-Type: application/json
+
+{
+  "title": "Aprendiendo Next.js con Prisma",
+  "userId": 2
+}
+
+###
+
+### ✅ GET - Obtener post por ID
+GET {{baseUrl}}/api/posts/1
+Content-Type: application/json
+
+###
+
+### ✅ DELETE - Eliminar post por ID
+DELETE {{baseUrl}}/api/posts/1
+Content-Type: application/json
+###
+
+
+### ✅ DELETE - Eliminar post por ID
+PUT {{baseUrl}}/api/posts/2
+Content-Type: application/json
+
+{
+  "title": "Post actualizado"
+}
+###
+
+### ===========================================
+### 🏷️ TAGS ENDPOINTS
+### ===========================================
+
+### ✅ GET - Obtener todos los tags
+GET {{baseUrl}}/api/tags
+Content-Type: application/json
+
+###
+
+### ✅ POST - Crear un nuevo tag
+POST {{baseUrl}}/api/tags
+Content-Type: application/json
+
+{
+  "name": "rust"
+}
+
+###
+
+### ✅ POST - Crear otro tag de ejemplo
+POST {{baseUrl}}/api/tags
+Content-Type: application/json
+
+{
+  "name": "Next.js"
+}
+
+###
+
+### ✅ POST - Crear más tags de ejemplo
+POST {{baseUrl}}/api/tags
+Content-Type: application/json
+
+{
+  "name": "Prisma"
+}
+
+### ✅ POST - Crear más tags de ejemplo
+PUT {{baseUrl}}/api/tags/3
+Content-Type: application/json
+
+{
+  "name": "Prisma"
+}
+### ✅ POST - Crear más tags de ejemplo
+DELETE {{baseUrl}}/api/tags/1
+Content-Type: application/json
+
+### ===========================================
+### 🧪 TESTS DE FLUJO COMPLETO
+### ===========================================
+
+### 1️⃣ Crear usuario
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "nombre": "Test User",
+  "email": "test@example.com"
+}
+
+###
+
+### 2️⃣ Crear tag
+POST {{baseUrl}}/api/tags
+Content-Type: application/json
+
+{
+  "name": "Testing"
+}
+
+###
+
+### 3️⃣ Crear post
+POST {{baseUrl}}/api/posts
+Content-Type: application/json
+
+{
+  "title": "Post de prueba completo",
+  "userId": 1
+}
+
+###
+
+### 4️⃣ Verificar todos los datos
+GET {{baseUrl}}/api/users
+
+###
+
+GET {{baseUrl}}/api/posts
+
+###
+
+GET {{baseUrl}}/api/tags
+
+### ===========================================
+### 🔍 TESTS DE ERROR HANDLING
+### ===========================================
+
+### ❌ Usuario inexistente
+GET {{baseUrl}}/api/users/999
+Content-Type: application/json
+
+###
+
+### ❌ Post inexistente
+GET {{baseUrl}}/api/posts/999
+Content-Type: application/json
+
+###
+
+### ❌ Email malformado
+GET {{baseUrl}}/api/users/email/invalid-email
+Content-Type: application/json
+
+###
+
+### ❌ POST sin datos requeridos
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "nombre": "Usuario sin email"
+}
+
+###
+
+### ❌ POST con email duplicado
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "nombre": "Usuario duplicado",
+  "email": "juan.perez@example.com"
+}
+
+### ===========================================
+### 📊 NOTAS DE USO
+### ===========================================
+
+# 🎯 INSTRUCCIONES:
+# 1. Asegúrate de que tu servidor Next.js esté corriendo en localhost:3000
+# 2. Usa Ctrl+Enter (o Cmd+Enter en Mac) para ejecutar cada request
+# 3. Los requests están separados por ###
+# 4. Puedes cambiar @baseUrl si tu servidor corre en otro puerto
+
+# 🔧 EXTENSIONES RECOMENDADAS PARA VS CODE:
+# - REST Client extension para ejecutar estos requests
+# - Thunder Client como alternativa
+# - HTTP/REST Client
+
+# 🚀 FLUJO RECOMENDADO DE PRUEBAS:
+# 1. Primero ejecuta GET requests para ver datos iniciales
+# 2. Luego ejecuta POST requests para crear datos
+# 3. Después ejecuta GET requests específicos para verificar
+# 4. Finalmente prueba DELETE requests si es necesario
+
+# 💡 TIPS:
+# - Revisa la consola de Next.js para ver los logs de Prisma
+# - Usa los tests de error handling para verificar validaciones
+# - Modifica los IDs y emails según los datos que vayas creando
